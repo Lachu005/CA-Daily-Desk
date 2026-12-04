@@ -1,0 +1,90 @@
+name: CA Desk daily
+
+on:
+  schedule:
+    # 00:45 UTC is 6:15 am India time. GitHub can start scheduled runs a few minutes late.
+    - cron: "45 0 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date to fetch as YYYY-MM-DD. Leave blank for today"
+        required: false
+        default: ""
+      to_date:
+        description: "End date for a range as YYYY-MM-DD. Leave blank for one day"
+        required: false
+        default: ""
+      rebuild:
+        description: "Rebuild even if the edition already exists"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["web/**", "site_build.py", "cadesk/**", "config.json"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: cadesk-daily
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Kolkata
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Fetch news
+        if: github.event_name != 'push'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IN_DATE: ${{ inputs.date }}
+          IN_TO: ${{ inputs.to_date }}
+          IN_REBUILD: ${{ inputs.rebuild }}
+        run: |
+          ARGS="--date ${IN_DATE:-today}"
+          if [ -n "$IN_TO" ]; then ARGS="$ARGS --to $IN_TO"; fi
+          if [ "$IN_REBUILD" = "true" ]; then ARGS="$ARGS --force"; fi
+          python site_build.py fetch $ARGS
+
+      - name: Save editions in the repository
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No new editions"; else git commit -m "Editions $(date +%Y-%m-%d)" && git push; fi
+
+      - name: Build website
+        run: python site_build.py build --repo "${{ github.repository }}"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
