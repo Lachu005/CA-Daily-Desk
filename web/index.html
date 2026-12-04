@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CA Desk Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE: a working gazette for a practising CA. Calm, dense, exact, with colour that sorts.
+   IDEA: the morning register on a planning desk, ruled lines, a wall calendar, colour tabs per law.
+   PICTURE: desk illustration in the masthead, month calendar with coloured dots, the due-date table.
+   COLOUR and TYPE: stone ground, black ink, brick accent, one colour per category. Schibsted Grotesk.
+   LAYOUT: masthead, stats, tabs, register on the left, calendar and due ledger on the right. */
+:root{color-scheme:light;--bg:#e7e4df;--panel:#ffffff;--ink:#151412;--mute:#5d5952;--rule:#cfcac2;--brick:#c8371e;--soft:#f4f1ec;--ok:#2f6b3a;
+--k-dd:#c8371e;--k-dt:#1f5fa8;--k-gst:#1f8a5b;--k-co:#6b4fa0;--k-au:#a86a12;--k-mk:#0f7c8c;--k-lb:#b23d6e;--k-ai:#4338ca;--k-fb:#2b3a55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.mast{background:linear-gradient(105deg,#1b2a3a 0%,#23405e 55%,#c8371e 130%);color:#fff;border-radius:0 0 10px 10px;padding:18px 22px 16px;margin:0 calc(-1*max(4vw,16px)) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.art{width:260px;height:120px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:#d7e0ea;margin:6px 0 10px;font-size:16px}header.mast .small{color:#d7e0ea}header.mast .btn:not(.pri){background:transparent;color:#fff;border-color:#fff}header.mast select,header.mast .din{background:#fff;color:#151412}.art{background:#f4f1ec;border-radius:10px;padding:6px}
+.ed{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--panel);border-radius:2px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px;font-weight:500;border-width:1px}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible,.cd:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+select,input[type=search],textarea{min-height:44px;border:1.5px solid var(--rule);background:var(--panel);padding:0 12px;border-radius:2px;font-size:16px}
+textarea{padding:10px 12px;width:100%;min-height:96px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);margin-top:14px;border-radius:6px;overflow:hidden}
+.stat{padding:14px 14px 12px;border-right:1px solid var(--rule);border-top:5px solid #1f5fa8;background:var(--panel)}.stat:nth-child(2){border-top-color:#c8371e}.stat:nth-child(3){border-top-color:#a86a12}.stat:nth-child(4){border-top-color:#1f8a5b}.stat:last-child{border-right:0}
+.stat b{display:block;font-size:clamp(26px,4vw,40px);line-height:1;font-weight:800}
+.stat span{color:var(--mute);font-size:14px}.stat.hot b{color:var(--brick)}
+nav.tabs{display:flex;border-bottom:1px solid var(--rule);overflow-x:auto;margin-top:4px}
+.tab{min-height:48px;padding:0 16px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;flex:none}
+.tab{--c:#1f5fa8}.tab::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}.tab[data-v=sv]{--c:#1f8a5b}.tab[data-v=set]{--c:#6b4fa0}.tab[data-v=pa]{--c:#a86a12}.tab[aria-selected=true]{color:var(--c);border-bottom-color:var(--c);background:#f4f1ec}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px;padding:24px 0 48px}
+h2{font-size:22px;line-height:1.15;margin:0 0 12px;font-weight:800}
+.cal{background:var(--panel);border:1px solid var(--rule);border-top:5px solid #23405e;padding:12px;border-radius:6px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh b{font-size:18px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dow{font-size:12px;color:var(--mute);text-align:center;padding:2px 0}
+.cd{aspect-ratio:1/1;min-height:40px;border:1px solid transparent;background:var(--soft);border-radius:2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;font-size:14px}
+.cd.out{visibility:hidden}.cd.none{background:none;color:var(--mute)}
+.cd.tod{border-color:var(--ink);font-weight:800}.cd.sel{background:var(--ink);color:var(--bg)}
+.cd.edn{box-shadow:inset 0 -3px 0 var(--brick)}
+.dots{display:flex;gap:2px;height:6px}.dots i{width:6px;height:6px;border-radius:50%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:12px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:4px}.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ledger{background:var(--panel);border:1px solid var(--rule);border-top:5px solid #c8371e;border-radius:6px;overflow:hidden}
+.lrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:9px 12px;border-bottom:1px solid var(--rule);align-items:start}
+.lrow:last-child{border:0}
+.day{font-size:28px;font-weight:800;line-height:1}.mon{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.lt{font-weight:600;line-height:1.3;font-size:14.5px}
+.left{white-space:nowrap;font-size:13px;font-weight:700;padding:3px 8px;border:1px solid var(--rule);border-radius:2px}
+.left.now{background:var(--brick);border-color:var(--brick);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.bar input[type=search]{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{min-height:36px;padding:0 12px;border:1px solid var(--rule);background:var(--panel);border-radius:18px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip .dt{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.65}
+label.tg{display:inline-flex;gap:6px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}
+label.tg input{width:18px;height:18px;accent-color:var(--brick)}
+.prog{height:6px;background:var(--rule);margin:0 0 14px}.prog div{height:100%;background:var(--ok);width:0;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.prog div{transition:none}}
+.count{color:var(--mute);font-size:14px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.datebar{background:var(--ink);color:var(--bg);padding:10px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.datebar .btn{background:transparent;color:var(--bg);border-color:var(--bg)}
+.it{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--kc);border-radius:6px;box-shadow:0 1px 3px rgb(0 0 0 / .06);padding:14px 16px;margin:0 0 10px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px}
+.it.rd{opacity:.62}
+.ico{width:44px;height:44px;border-radius:8px;background:#efece6;background:color-mix(in srgb,var(--kc) 16%,transparent);color:var(--kc);display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);align-items:center}
+.cat{font-weight:700;color:var(--kc)}
+.typ{border:1px solid var(--rule);padding:1px 7px;border-radius:2px}
+.typ.hi{background:var(--brick);border-color:var(--brick);color:#fff}
+.typ.d{border-color:var(--brick);color:var(--brick)}
+.it h3{font-size:18px;line-height:1.25;margin:6px 0 6px;font-weight:700}
+.it p{margin:0 0 8px;max-width:70ch}
+.w{background:var(--soft);padding:8px 10px;border-left:2px solid var(--kc);font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute);margin-top:6px}
+.foot a{color:var(--ink);font-weight:600}
+.conf.v{color:var(--ok)}.conf.s{color:var(--brick)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.aib,.aibb{display:none!important}body.ai .aib{display:inline-flex!important}body.ai .aibb{display:block!important}body.ai li.aib{display:list-item!important}
+.ex{margin-top:10px;padding:10px 12px;border:1px dashed var(--rule);white-space:pre-wrap;font-size:15px}
+.empty{padding:28px;text-align:center;border:1px dashed var(--rule);color:var(--mute)}
+.banner{background:var(--ink);color:var(--bg);padding:10px 14px;margin:14px 0 0;font-size:15px;grid-column:1/-1}
+.side section{margin-bottom:26px}
+.side ol{margin:0;padding-left:20px}.side li{margin-bottom:6px;font-size:15px}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--rule);padding:12px;font-size:13px;line-height:1.45}
+code{overflow-wrap:anywhere;font-size:13px}
+.doc{max-width:860px;padding:24px 0 48px}.doc h3{margin:24px 0 8px;font-size:18px}.doc p,.doc li{max-width:70ch}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:14px}
+th,td{border-bottom:1px solid var(--rule);padding:8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+td.dd{white-space:nowrap;font-weight:700}
+tr.soon td.dd{color:var(--brick)}
+.duet{margin:8px 0 6px;max-height:520px;overflow:auto;border:1px solid var(--rule)}
+.small{font-size:13px;color:var(--mute)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:2px;display:none;z-index:9;font-size:15px}
+.hide{display:none!important}
+.offline .live{display:none!important}body:not(.hosted) .hostedonly{display:none!important}.tab[data-v=get]{--c:#6b4fa0}
+.steps{margin:6px 0 12px 20px;line-height:1.7}.hostinfo{background:#f3f6fb;border-left:4px solid #1f5fa8;border-radius:6px;padding:10px 12px;margin:8px 0 14px}
+.din{min-height:44px;border:1.5px solid var(--rule);background:var(--panel);padding:0 10px;border-radius:2px;font-size:16px}
+.logt td{font-size:13px}.err{color:var(--brick)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+@media(max-width:700px){header.mast{grid-template-columns:minmax(0,1fr)}.art{display:none}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat{border-bottom:1px solid var(--rule)}.it{grid-template-columns:minmax(0,1fr)}.ico{display:none}.acts{margin-left:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+ <div>
+  <h1>CA Desk Daily</h1>
+  <p class="sub" id="sub">Tax, GST, company law, audit, markets, labour, business and AI tools.</p>
+  <div class="ed">
+   <button class="btn pri" id="today" type="button">Today's edition</button>
+   <label class="small" for="edsel">Edition</label>
+   <select id="edsel"></select>
+   <label class="btn" for="imp" tabindex="0">Load edition file</label><input type="file" id="imp" accept=".json,application/json" class="hide">
+  </div>
+  <div class="ed live" style="margin-top:8px">
+   <label class="small" for="fday">Fetch date</label><input type="date" id="fday" class="din">
+   <button class="btn pri" id="fbtn" type="button">Fetch news for this date</button>
+   <span class="small" id="fstat" aria-live="polite"></span>
+  </div>
+ </div>
+ <svg class="art" viewBox="0 0 260 120" role="img" aria-label="Desk with ledger, calendar and calculator">
+  <rect x="0" y="100" width="260" height="20" fill="var(--ink)" opacity=".12"/>
+  <g transform="translate(14,34)">
+   <path d="M0 66 L52 58 L104 66 L104 6 L52 0 L0 6Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+   <path d="M52 0 L52 58" stroke="var(--ink)" stroke-width="1.5"/>
+   <g stroke="var(--rule)" stroke-width="1.2"><path d="M8 18H44M8 26H44M8 34H40M8 42H44M60 18H96M60 26H92M60 34H96M60 42H88"/></g>
+   <path d="M8 18H24" stroke="var(--k-gst)" stroke-width="3"/><path d="M60 26H76" stroke="var(--k-dt)" stroke-width="3"/><path d="M8 42H20" stroke="var(--k-au)" stroke-width="3"/>
+  </g>
+  <g transform="translate(132,8)">
+   <rect x="0" y="6" width="62" height="74" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+   <rect x="0" y="6" width="62" height="18" rx="3" fill="var(--brick)"/>
+   <circle cx="16" cy="6" r="3" fill="var(--ink)"/><circle cx="46" cy="6" r="3" fill="var(--ink)"/>
+   <text x="31" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="inherit">DEC</text>
+   <text x="31" y="60" text-anchor="middle" font-size="30" font-weight="800" fill="var(--ink)" font-family="inherit">31</text>
+   <rect x="10" y="68" width="42" height="4" fill="var(--rule)"/>
+  </g>
+  <g transform="translate(204,40)">
+   <rect x="0" y="0" width="46" height="62" rx="5" fill="var(--k-fb)"/>
+   <rect x="6" y="6" width="34" height="13" rx="2" fill="var(--k-gst)" opacity=".85"/>
+   <g fill="var(--panel)"><rect x="6" y="25" width="9" height="7" rx="1.5"/><rect x="18.5" y="25" width="9" height="7" rx="1.5"/><rect x="31" y="25" width="9" height="7" rx="1.5"/><rect x="6" y="36" width="9" height="7" rx="1.5"/><rect x="18.5" y="36" width="9" height="7" rx="1.5"/><rect x="6" y="47" width="9" height="7" rx="1.5"/><rect x="18.5" y="47" width="9" height="7" rx="1.5"/></g>
+   <rect x="31" y="36" width="9" height="18" rx="1.5" fill="var(--brick)"/>
+  </g>
+ </svg>
+ <div id="nobanner" class="banner hide"></div>
+</header>
+<div class="stats" id="stats"></div>
+<div id="datebar" class="datebar hide" style="margin-top:12px"></div>
+<nav class="tabs" role="tablist">
+ <button class="tab" role="tab" data-v="ed" aria-selected="true">Edition</button>
+ <button class="tab" role="tab" data-v="sv" aria-selected="false">Saved <span id="svn"></span></button>
+ <button class="tab live" role="tab" data-v="set" aria-selected="false">Fetch and settings</button>
+ <button class="tab hostedonly" role="tab" data-v="get" aria-selected="false">Get news and export</button>
+ <button class="tab" role="tab" data-v="pa" aria-selected="false">Power Apps build</button>
+</nav>
+
+<main id="v-ed" class="grid">
+ <div>
+  <div class="bar">
+   <input type="search" id="q" placeholder="Search headline, form, section, circular" aria-label="Search">
+   <select id="typ" aria-label="Type"><option value="">All types</option><option value="n">News and amendments</option><option value="d">Due dates</option><option value="t">Tools</option><option value="p">Practice tips</option></select>
+   <select id="sort" aria-label="Sort"><option value="imp">Most important first</option><option value="new">Newest first</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="bar">
+   <label class="tg"><input type="checkbox" id="hi"> High impact only</label>
+   <label class="tg"><input type="checkbox" id="unr"> Unread only</label>
+   <button class="btn sm" id="digest" type="button">Copy morning digest</button>
+   <button class="btn sm" id="markall" type="button">Mark shown as read</button>
+  </div>
+  <div class="prog" aria-hidden="true"><div id="pbar"></div></div>
+   <p class="count" id="count"></p>
+  <div id="list"></div>
+ </div>
+ <aside class="side">
+  <section>
+   <h2>News by date</h2>
+   <div class="cal">
+    <div class="calh"><button class="btn sm" id="pm" type="button" aria-label="Previous month">Prev</button><b id="mlabel"></b><button class="btn sm" id="nm" type="button" aria-label="Next month">Next</button></div>
+    <div class="cg" id="cg"></div>
+    <div class="legend" id="legend"></div>
+    <p class="small" style="margin:8px 0 0">Tap any date to switch the app to that day. Red underline means a full edition exists. Other days open as a day view of items dated that day.</p>
+   </div>
+  </section>
+  <section>
+   <h2>Due in the next 60 days</h2>
+   <div class="ledger" id="ledger"></div>
+  </section>
+ </aside>
+</main>
+
+<main id="v-sv" class="grid hide"><div><h2>Saved items</h2><div id="slist"></div></div><aside class="side"><section><h2>Use saved items</h2><ol><li>Save items you need for a client file.</li><li>Copy them as text for an email or a team chat.</li></ol><button class="btn" id="copysv" type="button">Copy saved as text</button></section></aside></main>
+
+<main id="v-ask" class="doc hide">
+ <h2>Ask this edition</h2>
+ <p>Ask a question. Claude answers only from this edition and names the item numbers it used.</p>
+ <div id="noai" class="empty">Asking Claude works when this page is opened on claude.ai. Search, calendar and filters work everywhere.</div>
+ <div class="aibb">
+  <textarea id="askq" placeholder="Example: what changed for a real estate client this month, and what should I test in December"></textarea>
+  <div class="bar" style="margin-top:8px"><button class="btn pri" id="askb" type="button">Ask</button><button class="btn sm" type="button" data-p="List the three items most likely to create penalties for a manufacturing client if missed this month.">Penalty risks</button><button class="btn sm" type="button" data-p="Draft a short internal team note on this week's due dates, in plain English, five lines.">Team note</button><button class="btn sm" type="button" data-p="Which business and economy items should change assumptions in a client's budget or projection?">Projection angle</button></div>
+  <div id="askout" class="ex hide" aria-live="polite"></div>
+ </div>
+</main>
+
+<main id="v-get" class="doc hide hostedonly">
+ <h2>How this site updates</h2>
+ <div class="hostinfo" id="hinfo">Loading...</div>
+ <h3>Download this edition</h3>
+ <div class="bar"><a class="btn sm" id="hxlsx" href="#" download>Download Excel</a><a class="btn sm" id="hcsv" href="#" download>Download CSV</a><a class="btn sm" id="hjson" href="#" download>Download JSON</a></div>
+ <p class="small">The JSON file opens in the laptop app too, through Load edition file.</p>
+ <h3>Fetch a past date or rebuild a day</h3>
+ <p>Only the owner of the GitHub account can do this. Anyone with the link can read.</p>
+ <ol class="steps"><li>Open <a id="hrun" href="#" target="_blank" rel="noopener">CA Desk daily on GitHub Actions</a> and sign in.</li><li>Click <b>Run workflow</b> on the right.</li><li>Type the date as YYYY-MM-DD. For a range, also type the end date. Tick Rebuild if the day already has an edition.</li><li>Click the green <b>Run workflow</b> button.</li><li>Wait for the green tick, about 3 minutes a day, then refresh this page.</li></ol>
+ <h3>Optional AI rewrite</h3>
+ <p>Add a repository secret named ANTHROPIC_API_KEY on GitHub, under Settings, Secrets and variables, Actions. Headlines, summaries and the For your work line are then rewritten by Claude every morning. Delete the secret to switch it off.</p>
+</main>
+<main id="v-set" class="doc hide live">
+ <h2>Fetch any date or range</h2>
+ <p>The app reads Google News for each date, the RSS feeds and official listing pages in config.json. Official listing pages only show recent items, so very old dates rely on Google News and RSS.</p>
+ <div class="bar"><label class="small" for="rfrom">From</label><input type="date" id="rfrom" class="din"><label class="small" for="rto">To</label><input type="date" id="rto" class="din"><label class="tg"><input type="checkbox" id="rforce"> Rebuild existing days</label><button class="btn pri" id="rbtn" type="button">Fetch range</button></div>
+ <p class="small" id="rstat"></p>
+ <h3>This edition</h3>
+ <div class="bar"><a class="btn sm" id="xjson" href="#">Download JSON</a><a class="btn sm" id="xcsv" href="#">Download CSV</a><a class="btn sm" id="xxlsx" href="#">Download Excel</a><a class="btn sm" id="xhtml" href="#">Download offline HTML</a><button class="btn sm" id="xdel" type="button">Delete this edition</button></div>
+ <h3>Optional AI rewrite</h3>
+ <p>With an Anthropic API key, headlines, summaries and the For your work line are rewritten by Claude. Without a key the app uses its own rules. The key stays in config.json on this laptop.</p>
+ <div class="bar"><label class="tg"><input type="checkbox" id="aion"> Use AI rewrite</label><input type="search" id="aikey" placeholder="API key, leave blank to keep the saved one" aria-label="API key" style="flex:1 1 260px"><input type="search" id="aimodel" placeholder="Model" aria-label="Model" style="flex:0 1 200px"><button class="btn" id="aisave" type="button">Save</button></div>
+ <p class="small" id="setinfo"></p>
+ <h3>Fetch log for this edition</h3>
+ <div class="duet"><table class="logt"><thead><tr><th>Time</th><th>Source</th><th>Status</th><th>Items</th><th>Note</th></tr></thead><tbody id="logb"></tbody></table></div>
+</main>
+
+<main id="v-pa" class="doc hide">
+ <h2>Build this as a Power App</h2>
+ <p>The same app runs well inside Microsoft 365. Data sits in a SharePoint list, the app sits in Teams, and a flow posts a morning digest.</p>
+ <div class="bar"><button class="btn pri" id="csv" type="button">Copy this edition as CSV</button><span class="small">Due-date rows come out as separate lines.</span></div>
+ <h3>1. SharePoint list: CA_News</h3>
+ <table class="stack"><thead><tr><th>Column</th><th>Type</th><th>Use</th></tr></thead><tbody>
+ <tr><td>Title</td><td>Single line</td><td>Headline</td></tr>
+ <tr><td>Category</td><td>Choice</td><td>Due dates, Direct tax, GST, Company law, Audit, SEBI and RBI, Labour, AI and tools, Finance and business</td></tr>
+ <tr><td>ItemType</td><td>Choice</td><td>News, Due date, Tool, Tip</td></tr>
+ <tr><td>EventDate</td><td>Date</td><td>Due date or news date, drives the calendar</td></tr>
+ <tr><td>Summary and ForYourWork</td><td>Multiple lines</td><td>What happened and the practical change</td></tr>
+ <tr><td>SourceName and SourceURL</td><td>Single line and Hyperlink</td><td>Traceability</td></tr>
+ <tr><td>Confidence and Priority</td><td>Choice and Number</td><td>Verified or single source, 3 high to 1 low</td></tr>
+ <tr><td>Edition</td><td>Date</td><td>Edition date</td></tr>
+ </tbody></table>
+ <h3>2. Calendar and gallery in Power Fx</h3>
+ <pre><code>// Calendar control: use a 42-cell gallery for the month
+// Items of galCal
+ForAll(Sequence(42),
+  DateAdd(DateValue(Text(Year(varMonth)) &amp; "-" &amp; Text(Month(varMonth)) &amp; "-01"),
+    Value - Weekday(DateValue(Text(Year(varMonth)) &amp; "-" &amp; Text(Month(varMonth)) &amp; "-01")),
+    TimeUnit.Days))
+
+// Count label inside each cell
+CountRows(Filter(CA_News, EventDate = ThisItem.Value))
+
+// Cell OnSelect
+Set(varDay, ThisItem.Value)
+
+// News gallery Items
+SortByColumns(
+  Filter(CA_News,
+    IsBlank(varDay) Or EventDate = varDay,
+    drpCat.Selected.Value = "All" Or Category.Value = drpCat.Selected.Value),
+  "Priority", SortOrder.Descending)</code></pre>
+ <h3>3. Morning flow in Power Automate</h3>
+ <ol>
+  <li>Recurrence, daily at 7:30 AM India Standard Time.</li>
+  <li>Get items where Edition equals today, filter Priority equals 3 or ItemType equals Due date.</li>
+  <li>Create HTML table, then post to the team channel in Teams.</li>
+ </ol>
+</main>
+
+<footer class="small" style="border-top:1px solid var(--rule);padding:16px 0 32px">Items are short summaries built from the linked sources by rules or by AI if you turned it on. Check the source before acting or citing. Not legal or tax advice.</footer>
+</div>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script>
+{
+const CATS={dd:"Due dates",dt:"Direct tax",gst:"GST",co:"Company and insolvency law",au:"Audit, ICAI, NFRA",mk:"SEBI and RBI",lb:"Labour and privacy",fb:"Finance and business",ai:"AI and tools"};
+const ICO={dd:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/>',dt:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/>',gst:'<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/>',co:'<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-5h6v5M8 11h2M14 11h2"/>',au:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.7-4.7M7.5 10.5l2 2 3.5-3.5"/>',mk:'<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/>',lb:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15.5 14.5c3 0 5.5 2 5.5 5.5"/>',fb:'<path d="M5 20V11M10.5 20V5M16 20v-7M21 20H3"/>',ai:'<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>'};
+const TYP={n:"News",d:"Due date",t:"Tool",p:"Practice tip"};
+const CONF={v:"Verified source",s:"Single source, verify",p:"Practice tip"};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmt=s=>{const d=pd(s);return d?d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear():"Recent"};
+const todayStr=()=>ds(new Date());
+const dleft=s=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((pd(s)-t)/864e5)};
+const leftTxt=n=>n<0?"Passed":n===0?"Today":n===1?"Tomorrow":n+" days";
+const ico=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[c]||ICO.dt}</svg>`;
+const kc=c=>`--kc:var(--k-${CATS[c]?c:"dt"})`;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const EDS=window.EDS||{};
+const okEd=o=>o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length&&Object.entries(o).every(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&Array.isArray(v)&&v.every(x=>x&&x.h&&x.c&&x.t));
+let STORED=store.get("cadesk.eds",{});if(okEd(STORED))Object.assign(EDS,STORED);else STORED={};
+let dates=[],ed="",items=[],ALL=[],BY={},cat="",virt=false,sample=null,month=null;
+let READ=new Set(store.get("cadesk.read",[])),SAVED=new Set(store.get("cadesk.saved",[]));
+function rebuild(){dates=Object.keys(EDS).sort().reverse();ALL=[];BY={};const seen=new Set();
+ dates.forEach(e=>(EDS[e]||[]).forEach((x,i)=>{const it={...x,n:i+1,ed:e,k:e+"#"+i};BY[it.k]=it;const sig=x.h.toLowerCase();if(!seen.has(sig)){seen.add(sig);ALL.push(it)}}));
+ }
+function dueRows(list){const R=[];list.forEach(x=>{if(x.rows)x.rows.forEach((r,j)=>R.push({...r,k:x.k+"r"+j,par:x}));else if(x.t==="d"&&x.d&&x.c==="dd")R.push({d:x.d,h:x.h,n:x.w,src:x.src,u:x.u,v:x.v,i:x.i,k:x.k,par:x})});return R.sort((a,b)=>a.d.localeCompare(b.d))}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2200)}
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg||"Copied")}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(msg||"Copied")}catch(_){toast("Select and copy manually")}a.remove()}}
+function load(d,keepMonth){ed=d;virt=!EDS[d];
+ if(!virt)items=Object.values(BY).filter(x=>x.ed===d).sort((a,b)=>a.n-b.n);
+ else{items=ALL.filter(x=>x.d===d&&!x.rows).map(x=>({...x}));const R=dueRows(ALL).filter(r=>r.d===d);
+  if(R.length){const it={c:"dd",t:"d",d:d,i:3,v:"v",h:"Due on "+fmt(d),s:R.length+" compliance "+(R.length>1?"dates fall":"date falls")+" on this day.",w:"Check each client against this list before the day ends.",src:"Due-date tables in your editions",u:"",rows:R.map(r=>({d:r.d,h:r.h,n:r.n,src:r.src,u:r.u,v:r.v,i:r.i})),k:"day#"+d,ed:d};BY[it.k]=it;items.unshift(it)}
+  items.forEach((x,i)=>x.n=i+1)}
+ $("#edsel").innerHTML=dates.map(x=>`<option value="${x}">${esc(fmt(x))} edition</option>`).join("")+(virt?`<option value="${d}">${esc(fmt(d))} day view</option>`:"");$("#edsel").value=d;
+ const R=dueRows(items);$("#sub").textContent=virt?"News of "+fmt(d)+". "+items.length+" "+(items.length===1?"article":"articles")+" dated this day, collected from all editions.":"Edition of "+fmt(d)+". "+items.length+" articles, including one due-date table with "+R.length+" dates.";
+ const db=$("#datebar");if(virt){db.innerHTML=`<span><b>${esc(fmt(d))}</b>. Day view. No edition fetched for this date yet. Showing saved items dated this day.</span><span><button class="btn sm live" data-fetch="${d}" type="button" ${d>todayStr()?"disabled":""}>Fetch news for this day</button> <button class="btn sm" id="latest" type="button">Back to latest edition</button></span>`;db.classList.remove("hide")}else db.classList.add("hide");
+ if(!keepMonth||!month){const m=pd(d);month=new Date(m.getFullYear(),m.getMonth(),1)}
+ cat="";stats();chips();ledger();cal();render();svRender()}
+function stats(){const R=dueRows(ALL);const due7=R.filter(r=>dleft(r.d)>=0&&dleft(r.d)<=7).length;const hi=items.filter(x=>x.i===3).length;const rd=items.filter(x=>READ.has(x.k)).length;
+ $("#stats").innerHTML=[[items.length,"articles",""],[hi,"high impact","hot"],[due7,"due in 7 days","hot"],[rd+" of "+items.length,"read",""]].map(s=>`<div class="stat ${s[2]}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
+ $("#pbar").style.width=(items.length?rd/items.length*100:0)+"%";$("#svn").textContent=SAVED.size?String(SAVED.size):""}
+function pool(){return items}
+function chips(){const P=pool(),c={};P.forEach(x=>c[x.c]=(c[x.c]||0)+1);$("#chips").innerHTML=`<button class="chip" data-c="" aria-pressed="${!cat}">All<i>${P.length}</i></button>`+Object.keys(CATS).filter(k=>c[k]).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${cat===k}" style="${kc(k)}"><span class="dt" style="background:var(--kc)"></span>${esc(CATS[k])}<i>${c[k]}</i></button>`).join("")}
+function ledger(){const L=dueRows(ALL).filter(r=>dleft(r.d)>=0&&dleft(r.d)<=60);
+ $("#ledger").innerHTML=L.length?L.map(r=>{const n=dleft(r.d),dd=pd(r.d);return`<div class="lrow"><div><div class="day">${dd.getDate()}</div><div class="mon">${MON[dd.getMonth()]}</div></div><div class="lt">${esc(r.h)}</div><span class="left ${n<=7?"now":""}">${leftTxt(n)}</span></div>`}).join(""):`<div class="empty">No due dates in the next 60 days.</div>`}
+function cal(){const y=month.getFullYear(),m=month.getMonth();$("#mlabel").textContent=MONL[m]+" "+y;
+ const map={};ALL.forEach(x=>{if(x.d){(map[x.d]=map[x.d]||{n:0,c:new Set()}).n++;map[x.d].c.add(x.c)}});
+ dueRows(ALL).forEach(r=>{(map[r.d]=map[r.d]||{n:0,c:new Set()}).c.add("dd");map[r.d].due=(map[r.d].due||0)+1});
+ const eds=new Set(dates),first=new Date(y,m,1),lead=first.getDay(),days=new Date(y,m+1,0).getDate(),t=todayStr();
+ let h=["S","M","T","W","T","F","S"].map(d=>`<div class="dow">${d}</div>`).join("");
+ for(let i=0;i<lead;i++)h+=`<div class="cd out"></div>`;
+ for(let d=1;d<=days;d++){const s=ds(new Date(y,m,d)),e=map[s],cnt=e?e.n+(e.due||0):0;
+  const dots=e?[...e.c].slice(0,4).map(c=>`<i style="background:var(--k-${c})"></i>`).join(""):"";
+  h+=`<button type="button" class="cd ${cnt?"":"none"} ${s===t?"tod":""} ${s===ed?"sel":""} ${eds.has(s)?"edn":""}" data-day="${s}" aria-label="${d} ${MONL[m]}, ${cnt} items">${d}<span class="dots">${dots}</span></button>`}
+ $("#cg").innerHTML=h;
+ $("#legend").innerHTML=Object.keys(CATS).map(k=>`<span><i style="background:var(--k-${k})"></i>${esc(CATS[k])}</span>`).join("")}
+function filtered(){const q=$("#q").value.trim().toLowerCase(),ty=$("#typ").value,hi=$("#hi").checked,un=$("#unr").checked,so=$("#sort").value;
+ let L=pool().filter(x=>(!cat||x.c===cat)&&(!ty||x.t===ty)&&(!hi||x.i===3)&&(!un||!READ.has(x.k))&&(!q||(x.h+" "+x.s+" "+x.w+" "+x.src+" "+(x.rows||[]).map(r=>r.h).join(" ")).toLowerCase().includes(q)));
+ const dv=x=>x.d?pd(x.d).getTime():0;
+ if(so==="imp")L.sort((a,b)=>(b.c==="dd")-(a.c==="dd")||b.i-a.i||dv(b)-dv(a));else L.sort((a,b)=>dv(b)-dv(a));
+ return L}
+function dueTable(x){const R=dueRows([x]);return`<div class="duet"><table class="stack"><thead><tr><th>Date</th><th>Due item</th><th>For your work</th><th>Left</th><th>Source</th></tr></thead><tbody>${R.map(r=>{const n=dleft(r.d);return`<tr class="${n>=0&&n<=7?"soon":""}"><td class="dd">${esc(fmt(r.d))}</td><td><b>${esc(r.h)}</b></td><td>${esc(r.n)}</td><td>${esc(leftTxt(n))}</td><td>${r.u&&r.u.startsWith("https://")?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.src)}</a>`:esc(r.src)}<br><span class="conf ${r.v}">${esc(CONF[r.v])}</span></td></tr>`}).join("")}</tbody></table></div>`}
+const sid=k=>k.replace(/[^a-z0-9]/gi,"_");
+function card(x){return`<article class="it ${READ.has(x.k)?"rd":""}" id="it-${sid(x.k)}" style="${kc(x.c)}"><div class="ico">${ico(x.c)}</div><div><div class="meta"><span class="cat">${esc(CATS[x.c]||x.c)}</span><span>${esc(fmt(x.d))}</span><span class="typ ${x.t}">${esc(TYP[x.t])}</span>${x.i===3?`<span class="typ hi">High impact</span>`:""}${virt&&x.ed&&x.ed!==ed&&!x.k.startsWith("day#")?`<span>From edition ${esc(fmt(x.ed))}</span>`:""}</div><h3>${esc(x.h)}</h3><p>${esc(x.s)}</p>${x.rows?dueTable(x):""}<p class="w"><b>For your work.</b> ${esc(x.w)}</p><div class="foot">${x.u&&x.u.startsWith("https://")?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.src)}</a>`:`<span>${esc(x.src)}</span>`}${x.rows?"":`<span class="conf ${x.v}">${esc(CONF[x.v])}</span>`}<span class="acts"><button class="btn sm" data-a="sv" data-k="${esc(x.k)}">${SAVED.has(x.k)?"Saved":"Save"}</button><button class="btn sm" data-a="rd" data-k="${esc(x.k)}">${READ.has(x.k)?"Unread":"Read"}</button><button class="btn sm" data-a="cp" data-k="${esc(x.k)}">Copy</button><button class="btn sm aib" data-a="ex" data-k="${esc(x.k)}">Explain</button></span></div><div class="ex hide" id="ex-${sid(x.k)}" aria-live="polite"></div></div></article>`}
+function render(){const L=filtered();
+ $("#count").textContent="Showing "+L.length+" of "+pool().length;
+ $("#list").innerHTML=L.length?L.map(card).join(""):`<div class="empty">${virt&&!items.length?"No news saved for this date yet. Press Fetch news for this day.":"Nothing matches. Clear search or pick All."}</div>`}
+function svRender(){const L=Object.values(BY).filter(x=>SAVED.has(x.k));$("#slist").innerHTML=L.length?L.map(card).join(""):`<div class="empty">No saved items yet.</div>`}
+const txt=x=>x.h+"\n"+x.s+(x.rows?"\n"+dueRows([x]).map(r=>fmt(r.d)+": "+r.h).join("\n"):"")+"\nFor your work: "+x.w+"\nSource: "+x.src+(x.u?" "+x.u:"")+"\n";
+function toggle(set,k,name){set.has(k)?set.delete(k):set.add(k);store.set(name,[...set])}
+function refresh(){render();svRender();stats()}
+async function explain(x){const box=$("#ex-"+sid(x.k));if(!box)return;box.classList.remove("hide");box.textContent="Thinking...";
+ const p="You help an Indian chartered accountant who does internal audit, forensic audit and tax work. Plain business English. Short sentences. No dashes, no brackets, no filler. At most six short lines: what changed, who is affected, one audit test, one document to ask the client for, one risk if ignored. Base it only on the item below and say if anything needs checking against the source.\n\nItem: "+x.h+"\nSummary: "+x.s+(x.rows?"\nDates: "+dueRows([x]).map(r=>fmt(r.d)+" "+r.h).join("; "):"")+"\nPractical note: "+x.w+"\nSource: "+x.src+" "+x.u+"\nItem date: "+fmt(x.d);
+ try{const r=await sample(p,{onText:({text})=>{box.textContent=text}});box.textContent=r.text}catch(e){box.textContent=e&&e.code==="rate_limited"?"Too many requests. Try again in a minute.":"Claude could not answer here.";if(e&&e.code==="not_granted")document.body.classList.remove("ai")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){const x=BY[b.dataset.k];if(!x)return;const a=b.dataset.a;
+ if(a==="sv"){toggle(SAVED,x.k,"cadesk.saved");refresh();toast(SAVED.has(x.k)?"Saved":"Removed")}
+ else if(a==="rd"){toggle(READ,x.k,"cadesk.read");refresh()}
+ else if(a==="cp")copy(txt(x),"Item copied");
+ else if(a==="ex"&&sample)explain(x);return}
+ const c=e.target.closest(".chip");if(c){cat=c.dataset.c;chips();render();return}
+ const d=e.target.closest("[data-day]");if(d){$("#nobanner").classList.add("hide");load(d.dataset.day,true);$("#stats").scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(e.target.closest("#latest")){load(dates[0]);return}
+ const t=e.target.closest(".tab");if(t){document.querySelectorAll(".tab").forEach(z=>z.setAttribute("aria-selected",z===t));["ed","sv","ask","pa","set","get"].forEach(v=>$("#v-"+v)&&$("#v-"+v).classList.toggle("hide",v!==t.dataset.v));return}
+ const pr=e.target.closest("[data-p]");if(pr){$("#askq").value=pr.dataset.p;ask()}});
+$("#pm").addEventListener("click",()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);cal()});
+$("#nm").addEventListener("click",()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);cal()});
+["q","typ","sort","hi","unr"].forEach(id=>$("#"+id).addEventListener("input",render));
+$("#edsel").addEventListener("change",e=>{$("#nobanner").classList.add("hide");load(e.target.value)});
+$("#today").addEventListener("click",()=>{const t=todayStr();if(EDS[t]){$("#nobanner").classList.add("hide");load(t);toast("Today's edition loaded")}else{const b=$("#nobanner");b.textContent="No edition built for "+fmt(t)+" yet. Showing the latest, "+fmt(dates[0])+". Press Fetch news for this date to build it.";b.classList.remove("hide");load(dates[0])}});
+$("#digest").addEventListener("click",()=>{const D=dueRows(items).filter(r=>dleft(r.d)>=0&&dleft(r.d)<=14);const H=items.filter(x=>x.i===3&&!x.rows);
+ copy("CA Desk Daily, "+fmt(ed)+"\n\nDue in the next 14 days\n"+D.map(r=>fmt(r.d)+": "+r.h).join("\n")+"\n\nHigh impact today\n"+H.map(x=>"• "+x.h+". "+x.w).join("\n"),"Digest copied")});
+$("#markall").addEventListener("click",()=>{filtered().forEach(x=>READ.add(x.k));store.set("cadesk.read",[...READ]);refresh();toast("Marked as read")});
+$("#copysv").addEventListener("click",()=>{const L=Object.values(BY).filter(x=>SAVED.has(x.k));L.length?copy(L.map(txt).join("\n"),"Saved items copied"):toast("Nothing saved yet")});
+$("#csv").addEventListener("click",()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const rows=[["Title","Category","ItemType","EventDate","Summary","ForYourWork","SourceName","SourceURL","Confidence","Priority","Edition"]];
+ items.forEach(x=>{if(x.rows)dueRows([x]).forEach(r=>rows.push([r.h,CATS.dd,TYP.d,r.d,"",r.n,r.src,r.u,CONF[r.v],r.i,ed]));else rows.push([x.h,CATS[x.c],TYP[x.t],x.d,x.s,x.w,x.src,x.u,CONF[x.v],x.i,ed])});
+ copy(rows.map(r=>r.map(q).join(",")).join("\n"),"CSV copied, "+(rows.length-1)+" rows")});
+async function ask(){if(!sample)return;const q=$("#askq").value.trim();if(!q){toast("Type a question first");return}const out=$("#askout");out.classList.remove("hide");out.textContent="Reading this edition...";
+ const ctx=items.map(x=>x.n+". "+CATS[x.c]+". "+fmt(x.d)+". "+x.h+". "+x.s+(x.rows?" Dates: "+dueRows([x]).map(r=>fmt(r.d)+" "+r.h).join("; "):"")+" Practical: "+x.w+" Source: "+x.src+". Confidence: "+(CONF[x.v]||"")).join("\n");
+ const p="You answer questions for an Indian chartered accountant in internal audit and tax practice. Answer only from the numbered items below, edition date "+fmt(ed)+". Name the item numbers you used, like Item 12. If the items do not cover the question, say so plainly. Plain business English, short sentences, no dashes, no brackets, no filler.\n\nItems:\n"+ctx+"\n\nQuestion: "+q;
+ try{const r=await sample(p,{onText:({text})=>{out.textContent=text}});out.textContent=r.text}catch(e){out.textContent=e&&e.code==="rate_limited"?"Too many requests. Try again in a minute.":"Claude could not answer here."}}
+$("#askb").addEventListener("click",ask);
+$("#imp").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!okEd(o))throw 0;Object.assign(EDS,o);Object.assign(STORED,o);store.set("cadesk.eds",STORED);rebuild();$("#nobanner").classList.add("hide");load(Object.keys(o).sort().reverse()[0]);toast("Edition loaded and kept in this browser")}catch(_){toast("That file is not a CA Desk edition")}e.target.value=""});
+if(location.protocol==="file:"&&!document.body.classList.contains("offline")){document.querySelector(".wrap").insertAdjacentHTML("afterbegin",`<div class="banner" style="background:#c8371e">This page was opened directly as a file, so it cannot fetch news. Close it and start the app with run.bat or the CA Desk desktop icon. Keep the black window open.</div>`)}
+rebuild();
+const want=(()=>{try{const w=sessionStorage.getItem("cadesk.open");sessionStorage.removeItem("cadesk.open");return w}catch(e){return null}})();
+load(want||(EDS[todayStr()]?todayStr():(dates[0]||todayStr())));
+const LIVE=!document.body.classList.contains("offline")&&location.protocol.startsWith("http");
+let polling=null;
+async function startFetch(from,to,force,stat){if(!LIVE)return;stat=stat||$("#fstat");
+ try{const r=await fetch("/api/fetch",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({date:from,to:to||from,force:!!force})});const j=await r.json();if(!j.ok){stat.textContent=j.error||"Could not start";return}
+ stat.textContent="Fetching "+j.days+" day"+(j.days>1?"s":"")+"...";clearInterval(polling);
+ polling=setInterval(async()=>{try{const s=await (await fetch("/api/status")).json();stat.textContent=(s.total?"Step "+s.step+" of "+s.total+". ":"")+s.msg;
+  if(!s.running){clearInterval(polling);if(s.error){stat.textContent="Failed: "+s.error;stat.classList.add("err");return}
+   const last=(s.last||[]).slice(-1)[0];stat.textContent="Done. "+(s.last||[]).map(x=>x.ed+": "+(x.skipped?"already there":x.count+" items")).join(", ");
+   try{sessionStorage.setItem("cadesk.open",last?last.ed:from)}catch(e){}setTimeout(()=>location.reload(),900)}}catch(e){}},1500)}catch(e){stat.textContent="Server not reachable. Is the app window still open?"}}
+if(LIVE){const fd=$("#fday");fd.value=ed||todayStr();fd.max=todayStr();$("#rto").max=todayStr();$("#rfrom").max=todayStr();
+ $("#fbtn").addEventListener("click",()=>startFetch(fd.value,fd.value,EDS[fd.value]?true:false));
+ $("#rbtn").addEventListener("click",()=>{const a=$("#rfrom").value,b=$("#rto").value;if(!a||!b){toast("Pick both dates");return}startFetch(a,b,$("#rforce").checked,$("#rstat"))});
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-fetch]");if(b)startFetch(b.dataset.fetch,b.dataset.fetch,false)});
+ const setLinks=()=>{["json","csv","xlsx","html"].forEach(f=>$("#x"+f).href="/api/export/"+ed+"."+f)};setLinks();
+ $("#edsel").addEventListener("change",()=>{setLinks();fd.value=ed});
+ $("#xdel").addEventListener("click",async()=>{if(!EDS[ed]){toast("Not a saved edition");return}if($("#xdel").dataset.arm!=="1"){$("#xdel").dataset.arm="1";$("#xdel").textContent="Press again to delete "+ed;return}await fetch("/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({date:ed})});location.reload()});
+ async function loadSet(){try{const s=await (await fetch("/api/settings")).json();$("#aion").checked=s.ai_enabled;$("#aimodel").value=s.model||"";$("#setinfo").textContent="Data folder: "+s.data_dir+". API key saved: "+(s.has_key?"yes":"no")+".";
+  const L=await (await fetch("/api/logs?date="+encodeURIComponent(ed))).json();$("#logb").innerHTML=L.length?L.map(l=>`<tr><td>${esc(l.at)}</td><td>${esc(l.source)}</td><td class="${l.status==="error"?"err":""}">${esc(l.status)}</td><td>${esc(l.count)}</td><td>${esc(l.note)}</td></tr>`).join(""):`<tr><td colspan="5">No fetch log for this date.</td></tr>`;setLinks()}catch(e){}}
+ document.querySelector('[data-v="set"]').addEventListener("click",loadSet);
+ $("#aisave").addEventListener("click",async()=>{await fetch("/api/settings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ai_enabled:$("#aion").checked,api_key:$("#aikey").value,model:$("#aimodel").value})});$("#aikey").value="";toast("Settings saved");loadSet()});
+}
+function drawIcon(){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");
+ g.fillStyle="#c8371e";g.beginPath();g.roundRect(8,8,240,240,48);g.fill();
+ g.fillStyle="#ffffff";g.beginPath();g.roundRect(52,58,152,150,14);g.fill();
+ g.fillStyle="#151412";g.fillRect(52,58,152,34);g.fillStyle="#ffffff";g.beginPath();g.arc(88,58,8,0,7);g.arc(168,58,8,0,7);g.fill();
+ g.fillStyle="#151412";g.font="800 78px system-ui,sans-serif";g.textAlign="center";g.fillText("CA",128,182);return c.toDataURL("image/png")}
+if(window.claude&&typeof window.claude.use==="function"){window.claude.use("desktop").then(async d=>{if(!d)return;
+ if(d.window&&d.app){d.app.dock.setIcon(drawIcon()).catch(()=>{});return}
+ const b=$("#inst");const offer=st=>{if(st==="opened"||st==="cancelled")return;const open=st==="installed"&&d.install.open;if(open||st==="available"){b.textContent=open?"Open app":"Install as app";b.classList.remove("hide");b.onclick=()=>d.install[open?"open":"request"]().then(offer).catch(()=>toast("Install did not start"))}else b.classList.add("hide")};
+ try{offer(await d.install.state())}catch(e){}}).catch(()=>{});
+ window.claude.use("sample").then(s=>{if(s){sample=s;document.body.classList.add("ai");$("#noai").classList.add("hide")}}).catch(()=>{})}
+/* Hosted on GitHub Pages: older editions load on demand, export links point to the built files. */
+if(window.HOSTED){(function(){const H=window.HOSTED,LIST=window.EDLIST||[];
+ const _rb=rebuild;rebuild=function(){_rb();const s=new Set(dates);LIST.forEach(x=>s.add(x));dates=[...s].sort().reverse()};
+ const links=()=>{const ok=!!EDS[ed];[["hxlsx","xlsx"],["hcsv","csv"],["hjson","json"]].forEach(([id,f])=>{const a=$("#"+id);a.href=ok?"exports/CA_Desk_"+ed+"."+f:"#";a.classList.toggle("dis",!ok);a.style.opacity=ok?"":"0.45";a.style.pointerEvents=ok?"":"none"})};
+ const run=H.repo?"https://github.com/"+H.repo+"/actions/workflows/daily.yml":"#";$("#hrun").href=run;
+ const _load=load;load=function(d,k){if(LIST.includes(d)&&!EDS[d]){$("#sub").textContent="Loading the edition of "+d+"...";
+   fetch("editions/"+d+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{EDS[d]=j;rebuild();_load(d,k);after(d)}).catch(()=>{toast("Could not load "+d+". Check the connection.");_load(d,k);after(d)});return}
+  _load(d,k);after(d)};
+ function after(d){links();if(!EDS[d]){const db=$("#datebar");if(db&&!db.querySelector(".gh"))db.querySelector("span").insertAdjacentHTML("beforeend",` <a class="gh" href="${run}" target="_blank" rel="noopener">Fetch it on GitHub</a>.`)}}
+ $("#hinfo").innerHTML=`News is fetched every morning at about 6:15 am India time and the site updates by itself. Last updated ${esc(H.updated)}. ${H.count} editions on file${H.first?", from "+esc(fmt(H.first))+" to "+esc(fmt(H.last)):""}. The last 30 days open instantly. Older editions load when you pick them on the calendar. Search covers editions already opened.`;
+ rebuild();load(ed,true)})()}
+}
+</script>
+</body>
+</html>

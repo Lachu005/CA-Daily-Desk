@@ -1,0 +1,8 @@
+{
+  "add": [
+    {"d": "2027-01-15", "h": "GSTR-9 and GSTR-9C for FY 2025-26, extended", "n": "Extended by notification. Check the notification number.", "src": "CBIC notification", "u": "https://cbic.gov.in", "i": 3}
+  ],
+  "remove": [
+    {"d": "2026-12-31", "h": "Belated and revised ITR, GSTR-9 and GSTR-9C"}
+  ]
+}

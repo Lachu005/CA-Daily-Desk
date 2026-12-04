@@ -1,0 +1,57 @@
+{
+  "port": 8765,
+  "request_delay_seconds": 1.0,
+  "timeout_seconds": 20,
+  "max_items_per_edition": 120,
+  "ai": {
+    "enabled": false,
+    "api_key": "",
+    "model": "claude-sonnet-5-5",
+    "max_items_to_rewrite": 100
+  },
+  "google_news": {
+    "enabled": true,
+    "base": "https://news.google.com/rss/search",
+    "params": "hl=en-IN&gl=IN&ceid=IN:en",
+    "queries": [
+      {"c": "dt", "q": "CBDT notification OR circular"},
+      {"c": "dt", "q": "\"Income-tax Act 2025\" OR \"income tax rules 2026\""},
+      {"c": "dt", "q": "income tax department India ITR TDS"},
+      {"c": "gst", "q": "GST notification CBIC"},
+      {"c": "gst", "q": "GST Council OR GSTN advisory"},
+      {"c": "gst", "q": "GST circular input tax credit"},
+      {"c": "co", "q": "MCA notification Companies Act"},
+      {"c": "co", "q": "IBBI OR NCLT insolvency"},
+      {"c": "au", "q": "ICAI announcement chartered accountants"},
+      {"c": "au", "q": "NFRA auditor"},
+      {"c": "mk", "q": "SEBI circular"},
+      {"c": "mk", "q": "RBI circular OR RBI directions"},
+      {"c": "mk", "q": "RBI monetary policy repo rate"},
+      {"c": "lb", "q": "EPFO OR ESIC notification"},
+      {"c": "lb", "q": "labour code rules India"},
+      {"c": "lb", "q": "DPDP data protection rules India"},
+      {"c": "fb", "q": "India GDP OR inflation OR IIP data"},
+      {"c": "fb", "q": "rupee dollar forex reserves"},
+      {"c": "fb", "q": "India IPO Sensex Nifty"},
+      {"c": "fb", "q": "India business corporate results audit"},
+      {"c": "ai", "q": "AI tool accountants India"},
+      {"c": "ai", "q": "Tally OR Zoho Books OR ClearTax AI"},
+      {"c": "ai", "q": "Excel Copilot OR Claude OR ChatGPT OR Gemini new feature"}
+    ]
+  },
+  "rss_feeds": [
+    {"name": "TaxGuru", "c": "", "url": "https://taxguru.in/feed/", "day_url": "https://taxguru.in/?m={yyyymmdd}&feed=rss2"},
+    {"name": "CAclubindia News", "c": "", "url": "https://www.caclubindia.com/rss/news.xml", "day_url": ""}
+  ],
+  "official_pages": [
+    {"name": "ICAI announcements", "c": "au", "url": "https://www.icai.org/category/announcements"},
+    {"name": "ICAI notifications", "c": "au", "url": "https://www.icai.org/category/notifications"},
+    {"name": "Income Tax e-filing latest news", "c": "dt", "url": "https://www.incometax.gov.in/iec/foportal/latest-news"},
+    {"name": "RBI circulars", "c": "mk", "url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx"},
+    {"name": "RBI press releases", "c": "mk", "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx"},
+    {"name": "SEBI circulars", "c": "mk", "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0"},
+    {"name": "NFRA documents", "c": "au", "url": "https://nfra.gov.in/documents"},
+    {"name": "IBBI whats new", "c": "co", "url": "https://www.ibbi.gov.in/whats-new"}
+  ],
+  "official_domains": ["gov.in", "nic.in", "icai.org", "rbi.org.in", "sebi.gov.in", "ibbi.gov.in", "nfra.gov.in", "pib.gov.in"]
+}
