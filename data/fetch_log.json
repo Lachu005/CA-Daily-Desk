@@ -13462,5 +13462,269 @@
 "status": "ok",
 "count": 0,
 "note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:12",
+"source": "Google News: CBDT notification OR circular",
+"status": "ok",
+"count": 1,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:13",
+"source": "Google News: \"Income-tax Act 2025\" OR \"income tax rules 2026\"",
+"status": "ok",
+"count": 1,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:15",
+"source": "Google News: income tax department India ITR TDS",
+"status": "ok",
+"count": 7,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:16",
+"source": "Google News: GST notification CBIC",
+"status": "ok",
+"count": 1,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:17",
+"source": "Google News: GST Council OR GSTN advisory",
+"status": "ok",
+"count": 3,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:18",
+"source": "Google News: GST circular input tax credit",
+"status": "ok",
+"count": 9,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:19",
+"source": "Google News: MCA notification Companies Act",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:21",
+"source": "Google News: IBBI OR NCLT insolvency",
+"status": "ok",
+"count": 4,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:22",
+"source": "Google News: ICAI announcement chartered accountants",
+"status": "ok",
+"count": 3,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:23",
+"source": "Google News: NFRA auditor",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:24",
+"source": "Google News: SEBI circular",
+"status": "ok",
+"count": 9,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:26",
+"source": "Google News: RBI circular OR RBI directions",
+"status": "ok",
+"count": 10,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:27",
+"source": "Google News: RBI monetary policy repo rate",
+"status": "ok",
+"count": 5,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:29",
+"source": "Google News: EPFO OR ESIC notification",
+"status": "ok",
+"count": 2,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:31",
+"source": "Google News: labour code rules India",
+"status": "ok",
+"count": 9,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:32",
+"source": "Google News: DPDP data protection rules India",
+"status": "ok",
+"count": 3,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:33",
+"source": "Google News: India GDP OR inflation OR IIP data",
+"status": "ok",
+"count": 13,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:34",
+"source": "Google News: rupee dollar forex reserves",
+"status": "ok",
+"count": 14,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:36",
+"source": "Google News: India IPO Sensex Nifty",
+"status": "ok",
+"count": 17,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:37",
+"source": "Google News: India business corporate results audit",
+"status": "ok",
+"count": 5,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:38",
+"source": "Google News: AI tool accountants India",
+"status": "ok",
+"count": 1,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:40",
+"source": "Google News: Tally OR Zoho Books OR ClearTax AI",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:42",
+"source": "Google News: Excel Copilot OR Claude OR ChatGPT OR Gemini new feature",
+"status": "ok",
+"count": 14,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:46",
+"source": "TaxGuru",
+"status": "ok",
+"count": 26,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:50",
+"source": "CAclubindia News",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:50",
+"source": "ICAI announcements",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:52",
+"source": "ICAI notifications",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:54",
+"source": "Income Tax e-filing latest news",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:56",
+"source": "RBI circulars",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:06:58",
+"source": "RBI press releases",
+"status": "ok",
+"count": 26,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:07:02",
+"source": "SEBI circulars",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:07:05",
+"source": "NFRA documents",
+"status": "ok",
+"count": 0,
+"note": ""
+},
+{
+"ed": "2026-12-23",
+"at": "2026-12-23T12:07:09",
+"source": "IBBI whats new",
+"status": "ok",
+"count": 0,
+"note": ""
 }
 ]
